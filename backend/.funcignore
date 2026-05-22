@@ -1,0 +1,7 @@
+*.js.map
+local.settings.json
+node_modules/
+src/
+tsconfig.json
+*.ts
+!dist/**

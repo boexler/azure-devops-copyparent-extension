@@ -1,0 +1,69 @@
+{
+  "manifestVersion": 1,
+  "id": "copy-parent-fields",
+  "publisher": "boexler",
+  "version": "0.1.1",
+  "name": "Copy Parent Fields from Epic",
+  "description": "Kopiert konfigurierbare Epic-Felder (Haprotec) rekursiv auf Feature, PBI und weitere Child-Work-Items – direkt im Work-Item-Formular.",
+  "public": false,
+  "categories": ["Azure Boards"],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "static/images/icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "README.md"
+    }
+  },
+  "scopes": [
+    "vso.work",
+    "vso.work_write",
+    "vso.extension.data_write"
+  ],
+  "contributions": [
+    {
+      "id": "copy-parent-settings-hub",
+      "type": "ms.vss-web.hub",
+      "description": "Konfiguration der Epic-Feld-Synchronisation",
+      "targets": ["ms.vss-web.project-admin-hub-group"],
+      "properties": {
+        "name": "Copy Parent Fields",
+        "order": 95,
+        "uri": "config-hub/index.html",
+        "iconName": "Copy"
+      }
+    },
+    {
+      "id": "copy-parent-work-item-sync",
+      "type": "ms.vss-work-web.work-item-notifications",
+      "description": "Synchronisiert Epic-Felder beim Öffnen und Speichern von Work Items",
+      "targets": ["ms.vss-work-web.work-item-form"],
+      "properties": {
+        "uri": "work-item-sync/index.html"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "config-hub",
+      "addressable": true
+    },
+    {
+      "path": "work-item-sync",
+      "addressable": true
+    },
+    {
+      "path": "static",
+      "addressable": true
+    },
+    {
+      "path": "README.md",
+      "addressable": true
+    }
+  ]
+}

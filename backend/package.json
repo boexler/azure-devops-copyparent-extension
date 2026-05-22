@@ -1,0 +1,21 @@
+{
+  "name": "copy-parent-fields-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Function Backend für Copy Parent Fields Extension",
+  "main": "dist/backend/src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "start": "func start",
+    "prestart": "npm run build"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3",
+    "azure-functions-core-tools": "^4.0.6610"
+  }
+}
