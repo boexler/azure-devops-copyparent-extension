@@ -1,19 +1,51 @@
 import * as React from "react";
 import { EpicFieldDefinition, ProjectCopyConfig } from "shared/types";
 import {
+  groupEpicFieldsForDisplay,
   loadProjectConfig,
   saveProjectConfig,
-  sortEpicFields,
   toggleFieldSelection
 } from "../services/configStorage";
 import { loadEpicFields } from "../services/epicFields";
+
+interface FieldListProps {
+  fields: EpicFieldDefinition[];
+  selectedFieldReferenceNames: string[];
+  onToggle: (referenceName: string, checked: boolean) => void;
+}
+
+/** Renders a checkbox list for Epic field selection. */
+const FieldList: React.FC<FieldListProps> = ({ fields, selectedFieldReferenceNames, onToggle }) => {
+  if (fields.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="copy-parent-hub__field-list">
+      {fields.map((field) => (
+        <label key={field.referenceName} className="copy-parent-hub__field-row">
+          <input
+            type="checkbox"
+            checked={selectedFieldReferenceNames.includes(field.referenceName)}
+            onChange={(event) => onToggle(field.referenceName, event.target.checked)}
+          />
+          <div className="copy-parent-hub__field-meta">
+            <strong>{field.name}</strong>
+            <span className="copy-parent-hub__field-ref">{field.referenceName}</span>
+          </div>
+        </label>
+      ))}
+    </div>
+  );
+};
 
 export const ConfigHub: React.FC = () => {
   const [loading, setLoading] = React.useState(true);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [status, setStatus] = React.useState<string | null>(null);
-  const [fields, setFields] = React.useState<EpicFieldDefinition[]>([]);
+  const [customFields, setCustomFields] = React.useState<EpicFieldDefinition[]>([]);
+  const [otherFields, setOtherFields] = React.useState<EpicFieldDefinition[]>([]);
   const [config, setConfig] = React.useState<ProjectCopyConfig>({
     selectedFieldReferenceNames: [],
     enabled: true
@@ -23,8 +55,10 @@ export const ConfigHub: React.FC = () => {
     void (async () => {
       try {
         const [storedConfig, epicFields] = await Promise.all([loadProjectConfig(), loadEpicFields()]);
+        const grouped = groupEpicFieldsForDisplay(epicFields);
         setConfig(storedConfig);
-        setFields(sortEpicFields(epicFields));
+        setCustomFields(grouped.customFields);
+        setOtherFields(grouped.otherFields);
       } catch (loadError) {
         setError(loadError instanceof Error ? loadError.message : String(loadError));
       } finally {
@@ -32,6 +66,17 @@ export const ConfigHub: React.FC = () => {
       }
     })();
   }, []);
+
+  const handleFieldToggle = (referenceName: string, checked: boolean) => {
+    setConfig((current) => ({
+      ...current,
+      selectedFieldReferenceNames: toggleFieldSelection(
+        current.selectedFieldReferenceNames,
+        referenceName,
+        checked
+      )
+    }));
+  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -51,6 +96,8 @@ export const ConfigHub: React.FC = () => {
       setSaving(false);
     }
   };
+
+  const totalFields = customFields.length + otherFields.length;
 
   if (loading) {
     return (
@@ -93,38 +140,40 @@ export const ConfigHub: React.FC = () => {
       <div className="copy-parent-hub__section">
         <h2>Epic-Felder zum Kopieren</h2>
         <p className="copy-parent-hub__intro">
-          Es werden alle Felder des Work-Item-Typs <strong>Epic</strong> aus eurem Prozess geladen
-          (ohne System-Felder). Aktivieren Sie die Felder, die auf Child-Items gespiegelt werden
-          sollen.
+          Es werden benutzerdefinierte Epic-Felder aus eurem Inherited Process geladen.
+          Aktivieren Sie die Felder, die auf Child-Items gespiegelt werden sollen.
         </p>
 
-        {fields.length === 0 ? (
+        {totalFields === 0 ? (
           <p className="copy-parent-hub__warning">Keine konfigurierbaren Epic-Felder gefunden.</p>
         ) : (
-          <div className="copy-parent-hub__field-list">
-            {fields.map((field) => (
-              <label key={field.referenceName} className="copy-parent-hub__field-row">
-                <input
-                  type="checkbox"
-                  checked={config.selectedFieldReferenceNames.includes(field.referenceName)}
-                  onChange={(event) =>
-                    setConfig((current) => ({
-                      ...current,
-                      selectedFieldReferenceNames: toggleFieldSelection(
-                        current.selectedFieldReferenceNames,
-                        field.referenceName,
-                        event.target.checked
-                      )
-                    }))
-                  }
+          <>
+            <h3 className="copy-parent-hub__subsection-title">Benutzerdefinierte Felder</h3>
+            {customFields.length === 0 ? (
+              <p className="copy-parent-hub__warning">
+                Keine benutzerdefinierten Epic-Felder im Prozess gefunden.
+              </p>
+            ) : (
+              <FieldList
+                fields={customFields}
+                selectedFieldReferenceNames={config.selectedFieldReferenceNames}
+                onToggle={handleFieldToggle}
+              />
+            )}
+
+            {otherFields.length > 0 && (
+              <details className="copy-parent-hub__details">
+                <summary className="copy-parent-hub__details-summary">
+                  Weitere Felder ({otherFields.length})
+                </summary>
+                <FieldList
+                  fields={otherFields}
+                  selectedFieldReferenceNames={config.selectedFieldReferenceNames}
+                  onToggle={handleFieldToggle}
                 />
-                <div className="copy-parent-hub__field-meta">
-                  <strong>{field.name}</strong>
-                  <span className="copy-parent-hub__field-ref">{field.referenceName}</span>
-                </div>
-              </label>
-            ))}
-          </div>
+              </details>
+            )}
+          </>
         )}
       </div>
 

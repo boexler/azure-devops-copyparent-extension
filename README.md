@@ -30,7 +30,7 @@ azure-devops-copyparent-extension/
 
 1. **Extension bauen & installieren** → `.vsix` in der Organisation bereitstellen
 2. **Projekt konfigurieren** → Project Settings → Copy Parent Fields
-3. **Felder auswählen** (z. B. `Custom.HaprotecProjectNo`) → Speichern
+3. **Felder auswählen** (z. B. `Custom.ProjectNo`) → Speichern
 4. **Work Items in der Weboberfläche** öffnen/speichern → Sync läuft automatisch
 
 Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
@@ -72,9 +72,9 @@ npm run package
 # Extension der Organisation hinzufügen
 ```
 
-### 2. Prozess anpassen (Haprotec)
+### 2. Prozess anpassen
 
-Epic-Felder wie `Custom.HaprotecProjectNo` auch auf **Feature**, **Product Backlog Item**, **Kanban Item** anlegen.
+Epic-Felder wie `Custom.ProjectNo` auch auf **Feature**, **Product Backlog Item**, **Kanban Item** anlegen.
 
 ### 3. Board-Karten (optional)
 
@@ -82,14 +82,14 @@ Nach erfolgreichem Sync: Board → Einstellungen → Felder → z. B. „Project
 
 Ausführliche Anleitung: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
-## Haprotec-Beispiel
+## Beispiel-Felder
 
-Empfohlene Felder zum Kopieren:
+Typische benutzerdefinierte Felder zum Kopieren:
 
-- `Custom.HaprotecProjectNo`
-- `Custom.HaprotecProjectDescription`
-- `Custom.HaprotecCustomerNo`
-- `Custom.HaprotecCustomerDescription`
+- `Custom.ProjectNo`
+- `Custom.ProjectDescription`
+- `Custom.CustomerNo`
+- `Custom.CustomerDescription`
 
 Diese Felder müssen am Epic **und** an den Ziel-Work-Item-Typen (Feature, PBI, Kanban Item) im Inherited Process existieren.
 
@@ -98,7 +98,7 @@ Diese Felder müssen am Epic **und** an den Ziel-Work-Item-Typen (Feature, PBI, 
 ```powershell
 npm run install:all
 npm run build
-npm run package         # Erzeugt extension/boexler.copy-parent-fields-0.1.1.vsix
+npm run package         # Erzeugt extension/boexler.copy-parent-fields-0.1.2.vsix
 ```
 
 ## Lizenz

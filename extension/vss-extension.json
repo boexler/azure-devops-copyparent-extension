@@ -2,9 +2,9 @@
   "manifestVersion": 1,
   "id": "copy-parent-fields",
   "publisher": "boexler",
-  "version": "0.1.1",
+  "version": "0.1.8",
   "name": "Copy Parent Fields from Epic",
-  "description": "Kopiert konfigurierbare Epic-Felder (Haprotec) rekursiv auf Feature, PBI und weitere Child-Work-Items – direkt im Work-Item-Formular.",
+  "description": "Kopiert konfigurierbare Epic-Felder rekursiv auf Feature, PBI und weitere Child-Work-Items – direkt im Work-Item-Formular.",
   "public": false,
   "categories": ["Azure Boards"],
   "targets": [
@@ -21,6 +21,7 @@
     }
   },
   "scopes": [
+    "vso.project",
     "vso.work",
     "vso.work_write",
     "vso.extension.data_write"

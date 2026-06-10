@@ -85,8 +85,8 @@ Scope: Extension Data, Collection = Project ID
 ```json
 {
   "selectedFieldReferenceNames": [
-    "Custom.HaprotecProjectNo",
-    "Custom.HaprotecCustomerNo"
+    "Custom.ProjectNo",
+    "Custom.CustomerNo"
   ],
   "enabled": true,
   "updatedAt": "2026-05-22T12:00:00.000Z"

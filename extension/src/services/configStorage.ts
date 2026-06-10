@@ -74,6 +74,53 @@ export function isSystemField(referenceName: string): boolean {
   return referenceName.startsWith("System.");
 }
 
+/** Returns true for Microsoft VSTS standard fields that add noise to the config UI. */
+export function isMicrosoftVstsField(referenceName: string): boolean {
+  return referenceName.startsWith("Microsoft.VSTS.");
+}
+
+/** Returns true for custom or inherited process fields. */
+export function isCustomEpicField(field: EpicFieldDefinition): boolean {
+  if (field.referenceName.startsWith("Custom.")) {
+    return true;
+  }
+
+  return field.customization === "custom" || field.customization === "inherited";
+}
+
+/** Filters Epic fields for the config UI, prioritizing custom process fields. */
 export function filterConfigurableEpicFields(fields: EpicFieldDefinition[]): EpicFieldDefinition[] {
-  return fields.filter((field) => !field.readOnly && !isSystemField(field.referenceName));
+  return fields.filter((field) => {
+    if (isSystemField(field.referenceName) || isMicrosoftVstsField(field.referenceName)) {
+      return false;
+    }
+
+    if (isCustomEpicField(field)) {
+      return true;
+    }
+
+    return !field.readOnly;
+  });
+}
+
+/** Splits configurable Epic fields into custom and other groups for the config UI. */
+export function groupEpicFieldsForDisplay(fields: EpicFieldDefinition[]): {
+  customFields: EpicFieldDefinition[];
+  otherFields: EpicFieldDefinition[];
+} {
+  const customFields: EpicFieldDefinition[] = [];
+  const otherFields: EpicFieldDefinition[] = [];
+
+  for (const field of fields) {
+    if (isCustomEpicField(field)) {
+      customFields.push(field);
+    } else {
+      otherFields.push(field);
+    }
+  }
+
+  return {
+    customFields: sortEpicFields(customFields),
+    otherFields: sortEpicFields(otherFields)
+  };
 }

@@ -1,6 +1,6 @@
 # Copy Parent Fields – Deployment-Anleitung
 
-Diese Anleitung führt Schritt für Schritt durch die Einrichtung der Extension in eurer Azure-DevOps-Umgebung (Haprotec).
+Diese Anleitung führt Schritt für Schritt durch die Einrichtung der Extension in eurer Azure-DevOps-Umgebung.
 
 ## Übersicht
 
@@ -34,24 +34,24 @@ npm run install:all
 npm run package
 ```
 
-Ergebnis: `extension/boexler.copy-parent-fields-0.1.1.vsix`
+Ergebnis: `extension/boexler.copy-parent-fields-0.1.2.vsix`
 
 ### 1.3 Extension installieren
 
 1. https://marketplace.visualstudio.com/manage → **Upload new extension**
 2. `.vsix` hochladen
 3. In der Organisation freigeben: Organization Settings → Extensions → **Copy Parent Fields** → Installieren
-4. Projekt `haprotec` auswählen
+4. Gewünschtes Projekt auswählen
 
 Alternativ direkt per CLI:
 
 ```powershell
-tfx extension install --publisher boexler --extension-id copy-parent-fields --vsix extension\boexler.copy-parent-fields-0.1.1.vsix
+tfx extension install --publisher boexler --extension-id copy-parent-fields --vsix extension\boexler.copy-parent-fields-0.1.2.vsix
 ```
 
 ---
 
-## Phase 2: Prozess vorbereiten (Haprotec)
+## Phase 2: Prozess vorbereiten
 
 Damit Felder kopiert werden können, müssen sie **am Epic und an den Ziel-Typen** existieren.
 
@@ -64,9 +64,9 @@ Organization Settings → **Process** → euren Inherited Process:
 
 Beispiel-Felder:
 
-- `Custom.HaprotecProjectNo`
-- `Custom.HaprotecCustomerNo`
-- `Custom.HaprotecProjectDescription`
+- `Custom.ProjectNo`
+- `Custom.CustomerNo`
+- `Custom.ProjectDescription`
 
 > Felder, die nur am Epic existieren, werden beim Kopieren automatisch übersprungen.
 
@@ -87,7 +87,7 @@ Epic
 
 ## Phase 3: Extension konfigurieren
 
-1. Projekt `haprotec` öffnen
+1. Zielprojekt öffnen
 2. **Project Settings** (unten links)
 3. Tab **Copy Parent Fields**
 4. Konfiguration:
@@ -95,7 +95,7 @@ Epic
 | Feld | Wert |
 |------|------|
 | Extension aktiv | Ein |
-| Epic-Felder | z. B. `Custom.HaprotecProjectNo` anhaken |
+| Epic-Felder | z. B. `Custom.ProjectNo` anhaken |
 
 5. **Speichern**
 

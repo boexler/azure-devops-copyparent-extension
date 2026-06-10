@@ -3,6 +3,7 @@ export interface EpicFieldDefinition {
   name: string;
   type: string;
   readOnly: boolean;
+  customization?: "system" | "inherited" | "custom";
 }
 
 export interface ProjectCopyConfig {

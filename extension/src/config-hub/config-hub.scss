@@ -1,12 +1,23 @@
+html,
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #323130;
+}
+
 .copy-parent-hub {
   padding: 24px;
   max-width: 960px;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
 }
 
 .copy-parent-hub__intro {
   margin-bottom: 24px;
-  color: rgba(0, 0, 0, 0.7);
   line-height: 1.5;
+  opacity: 0.85;
 }
 
 .copy-parent-hub__section {
@@ -39,9 +50,9 @@
 }
 
 .copy-parent-hub__field-ref {
+  font: inherit;
   font-size: 12px;
-  color: rgba(0, 0, 0, 0.55);
-  font-family: Consolas, monospace;
+  opacity: 0.75;
 }
 
 .copy-parent-hub__label {
@@ -58,6 +69,7 @@
   border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 2px;
   box-sizing: border-box;
+  font: inherit;
 }
 
 .copy-parent-hub__checkbox-row {
@@ -74,6 +86,7 @@
   border-radius: 2px;
   padding: 8px 16px;
   cursor: pointer;
+  font: inherit;
 }
 
 .copy-parent-hub__button:disabled {
@@ -86,8 +99,37 @@
 }
 
 .copy-parent-hub h1,
-.copy-parent-hub h2 {
+.copy-parent-hub h2,
+.copy-parent-hub h3 {
   margin: 0 0 12px;
+  font: inherit;
+  font-weight: 600;
+}
+
+.copy-parent-hub h1 {
+  font-size: 20px;
+}
+
+.copy-parent-hub h2 {
+  font-size: 16px;
+}
+
+.copy-parent-hub__subsection-title {
+  margin: 0 0 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.copy-parent-hub__details {
+  margin-top: 20px;
+}
+
+.copy-parent-hub__details-summary {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .copy-parent-hub__actions {
